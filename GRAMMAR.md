@@ -169,7 +169,9 @@ value-label mark on a highlighted bar takes its bar's color.
 | `band` | `band: {y0, y1, label?}` | `color` |
 
 `vline`/`span` take period tokens. `vline` sits on the period boundary for bar charts,
-at the data point for line/area. Annotation `color` is a **separate 3-name role
+at the data point for line/area. **Excel edition:** a `span` cannot share a chart with
+a series on `axis: secondary` — the shading uses Excel's one secondary axis — and the
+spec is refused, naming the series (since v0.14.3). Annotation `color` is a **separate 3-name role
 vocabulary** (`grey`/`orange`/`blue`) that tints per role — distinct from the series
 palette names (which mostly coincide, but `grey` differs).
 
