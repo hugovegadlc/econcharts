@@ -178,6 +178,11 @@ palette names (which mostly coincide, but `grey` differs).
 ## Data (the `data` value)
 - `excel:<file>#<sheet>!<column>` — `<file>` resolves against `data_root`; the period
   column defaults to the sheet's first column. Daily date cells arrive as datetimes.
+  **Excel edition:** the period column is always column A under a header in row 1
+  (its header text is not read). It holds period tokens *or* real Excel dates, never a
+  mix. Dates take their frequency from the median gap between them (D, M, Q, Y; weekly
+  is refused), and any day of a period maps to it (2026-08-31 and 2026-08-01 are both
+  `2026M08`). Rows must be in chronological order.
 - inline **list** `[v, v, null, …]` — aligns positionally to the `period` window.
 - inline **map** `{2024Q1: 1.2, 2024Q2: null}` — carries its own periods.
 - `gsheet:…`, `db:…` — recognized, not yet implemented.
