@@ -62,6 +62,11 @@ pip install -e ".[dev]"         # econcharts + test/build tools, into the env on
 > Wheel distribution is a deliberate non-goal; the artifact for non-developers is
 > the frozen executable.
 
+> **`pip install econcharts` installs a different project.** The name on PyPI
+> belongs to an unrelated package by another author (v0.1.1 as of 2026-11-30, a
+> plotly library with a dark theme). It installs and imports without error, so
+> nothing tells you it is the wrong one. This project is not on PyPI.
+
 Then:
 
 ```bash
