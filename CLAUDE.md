@@ -322,6 +322,16 @@ they add. Nothing is scheduled — build when asked.
   scipy (used only for `PchipInterpolator`; ~166 MB across `.venv` and the
   frozen bundle); move the working copy out of OneDrive and have builds clean
   up after themselves (notes repo `roadmap.md` §3).
+- **Paused 2026-12-01, not dropped: presplug's SVG-for-HTML-decks request**
+  (notes repo `econcharts-svg-for-html-decks.md`). Priority 5 > 1+2 > 4 > 3:
+  an install non-developers can run (the frozen exe with the new options on
+  its CLI, or a wheel that carries `themes/` - which reverses the wheel
+  non-goal; the user's call); SVG at an exact mm size, laid out at that size,
+  with a destination for type and stroke; inline-safe SVG (unique ids, Arial
+  named, viewBox, transparent); the add-in spec form (`sheet:` + bare column)
+  resolved against a workbook path; a parity list against the Excel edition,
+  measured with their `html_prueba.py --comparar`. Categorical charts are the
+  first parity gap (Excel only). Item 6 (the PyPI name) is done in the README.
 - AI authoring layer: last.
 
 ## Dependencies

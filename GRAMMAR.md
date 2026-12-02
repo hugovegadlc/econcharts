@@ -24,7 +24,7 @@ with errors naming the offending key.
 | `title` | string? | chart title |
 | `subtitle` | string? | below the title |
 | `source` | string? | the source only, without the "Fuente:" prefix: `source: BCRP` is drawn as *Fuente: BCRP* (the theme adds the prefix, so `source: "Fuente: BCRP"` prints it twice); a small footnote at the bottom left; omit to suppress |
-| `period` | string? | the axis frame / window — see **Period** |
+| `period` | string? \| [tokens] | the axis frame / window, or a list of chosen periods — see **Period** |
 | `theme` | string | default `bbva` |
 | `ylabel` | string? | primary y-axis label |
 | `y2label` | string? | secondary y-axis label |
@@ -169,9 +169,9 @@ value-label mark on a highlighted bar takes its bar's color.
 | `band` | `band: {y0, y1, label?}` | `color` |
 
 `vline`/`span` take period tokens. `vline` sits on the period boundary for bar charts,
-at the data point for line/area. **Excel edition:** a `span` cannot share a chart with
-a series on `axis: secondary` — the shading uses Excel's one secondary axis — and the
-spec is refused, naming the series (since v0.14.3). Annotation `color` is a **separate 3-name role
+at the data point for line/area. A `span` shades **behind** the series, in both
+editions. (The Excel edition drew it over the bars and refused a secondary axis beside
+it in v0.14.3–0.14.4; since v0.15.0 it does neither.) Annotation `color` is a **separate 3-name role
 vocabulary** (`grey`/`orange`/`blue`) that tints per role — distinct from the series
 palette names (which mostly coincide, but `grey` differs).
 
@@ -204,6 +204,22 @@ clipped; with no `period`, the axis falls back to the data's own range.
 Either bound may be a **data-driven token**: `start` = the sample's first period, `end`
 = its last (min/max across all dated series, ≠ any one series' first/last). E.g.
 `2018Q1:end`, `start:2025Q4`, `start:end`. One frequency per chart.
+
+**A list picks periods** — **Excel edition first** (since v0.15.0); the Python edition
+refuses it at `period` until ported:
+
+```yaml
+period: [2025M12, 2026M03, 2026M06, 2026M09, 2026M10, 2026M11, 2026M12, 2027M02, 2027M06, 2027M12, 2028M12]
+```
+
+Exactly these periods, side by side and nothing between them — quarter-ends plus the
+latest months, say, then chosen forecast horizons — read from a sheet that holds the
+full series. A range means a continuous frame; a list means the author chose. Each
+listed period is labelled (rotated when they do not fit across, unless the chart sets
+`tick_rotation`), because with irregular gaps an unlabelled bar cannot be read off its
+neighbours. The list is in time order, once each, one frequency, real tokens (no
+`start`/`end`); a period missing from the sheet is refused, naming it. `span`, `vline`
+and `mark.at` take listed periods only.
 
 **Tokens never need quoting.** YAML hands a bare `2024` over as a number and a bare
 `2024-03-15` as a date; both are normalized to their string token at the spec boundary —
